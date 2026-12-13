@@ -4,6 +4,8 @@ An Open WebUI Function (type Pipe) that lets you chat with the agents published 
 
 To use Katonic's language models directly (not agents), you do not need this function: add your platform as an OpenAI-compatible connection in **Admin Settings > Connections** with the URL `https://<your Katonic host>/public/v1` and your API key.
 
+> **Status.** Run on 13 December 2026 in Open WebUI 0.14.0 against a live Katonic platform: the agent appears in the model selector, answers, keeps the conversation within a chat, and the key is masked in the Valves screen. Setting `AGENT_IDS` shows only those agents; leaving it empty showed all 365 agents our key could see. A wrong agent ID and a wrong key each show a clear error on the message. Not yet run with an Open WebUI that has user sign-in switched on, or with several users.
+
 ## Setup
 
 1. In Open WebUI, go to **Settings > Functions** (admins only), click **+** (or **Import**), paste the contents of `katonic_agents_pipe.py` and save.
