@@ -31,7 +31,7 @@ class Pipe:
         )
         AGENT_IDS: str = Field(
             default="",
-            description="Optional comma-separated agent ids, used when the key cannot list agents.",
+            description="Optional comma-separated agent ids. When set, only these agents are shown.",
         )
         TIMEOUT_SECONDS: int = Field(
             default=120, ge=5, le=900, description="How long to wait for an agent's answer."
@@ -127,10 +127,11 @@ class Pipe:
                         agents.append({"id": agent["id"], "name": name})
         except (httpx.HTTPError, ValueError):
             agents = []
-        if agents:
-            return agents
-        # Fall back to the ids set in the valve (for keys without agents:read).
-        return [{"id": a, "name": self._names.get(a, a)} for a in self._configured_ids()]
+        configured = self._configured_ids()
+        if configured:
+            # When agent ids are set, show only those. The fetched list is used for names.
+            return [{"id": a, "name": self._names.get(a, a)} for a in configured]
+        return agents
 
     # ---------- chat ----------
 

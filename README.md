@@ -14,7 +14,7 @@ To use Katonic's language models directly (not agents), you do not need this fun
 | :--- | :--- |
 | `KATONIC_BASE_URL` | Your Katonic platform address, for example `https://ai.example.com`. Every organization has its own host. |
 | `KATONIC_API_KEY` | An API key from your Katonic platform. To list agents automatically it needs the `agents:read` scope. |
-| `AGENT_IDS` | Optional. Comma-separated agent ids, used when the key cannot list agents. |
+| `AGENT_IDS` | Optional. Comma-separated agent ids. When set, only these agents are shown; leave empty to show every agent the key can see. |
 
 `TIMEOUT_SECONDS` (default 120) sets how long to wait for an agent's answer.
 
