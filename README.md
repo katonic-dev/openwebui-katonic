@@ -6,6 +6,8 @@ To use Katonic's language models directly (not agents), you do not need this fun
 
 > **Status.** Run on 13 December 2026 in Open WebUI 0.14.0 against a live Katonic platform: the agent appears in the model selector, answers, keeps the conversation within a chat, and the key is masked in the Valves screen. Setting `AGENT_IDS` shows only those agents; leaving it empty showed all 365 agents our key could see. A wrong agent ID and a wrong key each show a clear error on the message. Not yet run with an Open WebUI that has user sign-in switched on, or with several users.
 
+Also listed in the Open WebUI community library: https://openwebui.com/posts/4667429d-4dbb-4523-8f07-aac2879b61e9
+
 ## Setup
 
 1. In Open WebUI, go to **Settings > Functions** (admins only), click **+** (or **Import**), paste the contents of `katonic_agents_pipe.py` and save.
